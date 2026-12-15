@@ -1,6 +1,6 @@
 # Nested SVM Postmortem: VMware and KVM
 
-Snapshot 2026-10-30. Guest on both: Windows 10 19041 x64. Our NPT is identity, 2 MB pages, one tree per logical processor, root only in `nCR3`. L0 already has its own NPT; ours is active only across `VMRUN`.
+Guest on both: Windows 10 19041 x64. Our NPT is identity, 2 MB pages, one tree per logical processor, root only in `nCR3`. L0 already has its own NPT; ours is active only across `VMRUN`.
 
 The file log flushes only on the thread stack while `g_LogFlushOk` is set. After `V3 active` the flag drops. Later exits enqueue into a non-paged ring and never hit disk. A log that stops on `V3 active` is not, by itself, a crash.
 
